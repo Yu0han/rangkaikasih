@@ -16,7 +16,7 @@ Website untuk menyusun buket bunga sendiri dalam 3D. Pilih dari 30 jenis bunga, 
 
 - `confess/bunga/`: "Where my heart blooms". Tombol **Kirim sebagai hadiah 🎁** di halaman utama membuat link ke sini yang membawa buket rakitanmu (`?b=...`). Penerima mengisi namanya, buket rakitan tampil dalam keadaan kuncup dan mekar semua saat diketuk, lalu muncul kata-kata confess dan pertanyaan Yes/No (tombol No kabur).
 - `confess/kelinci/`: "A shy little secret", versi kelinci imut. Penerima juga mengisi namanya sendiri.
-- Musik latar dibuat langsung dengan Web Audio, tanpa file lagu.
+- Halaman bunga memutar `confess/bunga/lagu.mp3` (ganti file ini untuk mengganti lagu). Kalau file gagal dimuat, musik buatan Web Audio dipakai sebagai cadangan.
 - Halaman utama bisa dibuka dalam mode tampilan saja dengan `?lihat=1&b=...`. Tambahkan `&tutup=1` agar bunga mulai kuncup dan mekar setelah menerima pesan `rk-mekar` (dipakai halaman confess/bunga).
 
 ## Menjalankan di komputer
