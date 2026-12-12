@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>if (new URLSearchParams(location.search).has('lihat')) document.documentElement.classList.add('lihat');</script>
 <script type="importmap">
 {"imports":{"three":"./vendor/three.module.js"}}
 </script>
@@ -61,6 +62,7 @@
       <label>Pesan <textarea id="msg" rows="3" maxlength="160">Setiap kelopak ini untukmu.</textarea></label>
     </div>
     <button id="save" class="primary" type="button">Simpan sebagai gambar</button>
+    <button id="confess" class="ghost wide" type="button">Jadikan confess 💌</button>
     <button id="share" class="ghost wide" type="button" hidden>Bagikan link &amp; QR code</button>
   </aside>
 </main>
@@ -78,9 +80,9 @@
 
 <dialog id="share-dlg">
   <div class="shot-box">
-    <h2>Kirim buket ini</h2>
+    <h2 id="share-title">Kirim buket ini</h2>
     <img id="qr-img" class="qr" alt="QR code menuju buket ini">
-    <p>Pindai QR code atau kirim link ini. Buketnya akan terbuka persis seperti yang kamu susun.</p>
+    <p id="share-text">Pindai QR code atau kirim link ini. Buketnya akan terbuka persis seperti yang kamu susun.</p>
     <input id="share-url" readonly aria-label="Link buket">
     <div class="shot-actions">
       <button id="copy" class="primary" type="button">Salin link</button>
