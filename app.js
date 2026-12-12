@@ -58,7 +58,7 @@ const FEATURES = { card: false, share: false };
 if (location.hash === '#fitur') { FEATURES.card = true; FEATURES.share = true; }
 
 const defaults = () => ({
-  counts: { ...Object.fromEntries(Object.keys(TYPES).map((k) => [k, 0])), rose: 3, tulip: 2, daisy: 2, lily: 1, lavender: 2, baby: 3, leaf: 5 },
+  counts: Object.fromEntries(Object.keys(TYPES).map((k) => [k, 0])),
   colors: Object.fromEntries(Object.entries(TYPES).map(([k, t]) => [k, t.colors[0]])),
   wrap: WRAPS[0].color, ribbon: RIBBONS[0], seed: 3, mode: 'day',
   to: 'Sayangku', msg: 'Setiap kelopak ini untukmu.',
@@ -66,7 +66,8 @@ const defaults = () => ({
 let state = defaults();
 try {
   const saved = JSON.parse(localStorage.getItem('rangkaikasih') || 'null');
-  if (saved && saved.counts) state = { ...state, ...saved, counts: { ...state.counts, ...saved.counts }, colors: { ...state.colors, ...saved.colors } };
+  // Buket selalu mulai kosong; yang diingat hanya tema.
+  if (saved && saved.mode) state.mode = saved.mode;
 } catch (e) { /* ignore */ }
 const shared = (() => {
   const code = new URLSearchParams(location.search).get('b') || (location.hash.startsWith('#b-') ? location.hash.slice(3) : '');
@@ -630,6 +631,7 @@ function layout() {
     setTarget(items.get(w.key), new THREE.Vector3(Math.cos(a) * 1.15 * k, TIE.y + 1.3 * hk, Math.sin(a) * 1.15 * k));
   });
   $('total').textContent = want.length;
+  $('empty').hidden = want.length > 0;
 }
 
 /* ---------- Ambient effects ---------- */
