@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Website untuk menyusun buket bunga 3D sendiri. Pengguna memilih 30 jenis bunga seperti mawar, peony, tulip, lily, gerbera, sakura, krisan, anggrek, eucalyptus dan daun, mengatur warna, pembungkus dan pita, lalu memutar buketnya dari segala arah. Bernuansa pink pastel romantis dengan kelopak berjatuhan, dan punya mode malam dengan kunang-kunang.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>if (new URLSearchParams(location.search).has('lihat')) document.documentElement.classList.add('lihat');</script>
 <script type="importmap">
 {"imports":{"three":"./vendor/three.module.js"}}
@@ -62,7 +62,7 @@
       <label>Pesan <textarea id="msg" rows="3" maxlength="160">Setiap kelopak ini untukmu.</textarea></label>
     </div>
     <button id="save" class="primary" type="button">Simpan sebagai gambar</button>
-    <button id="confess" class="ghost wide" type="button">Jadikan confess 💌</button>
+    <button id="confess" class="ghost wide" type="button">Kirim sebagai hadiah 🎁</button>
     <button id="share" class="ghost wide" type="button" hidden>Bagikan link &amp; QR code</button>
   </aside>
 </main>
@@ -92,6 +92,6 @@
 </dialog>
 
 <script src="vendor/qrcode.js"></script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>

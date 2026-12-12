@@ -884,14 +884,14 @@ function openShare(url, title, text) {
 $('share').addEventListener('click', () => {
   openShare(location.origin + location.pathname + '?b=' + shareCode(), 'Kirim buket ini', 'Pindai QR code atau kirim link ini. Buketnya akan terbuka persis seperti yang kamu susun.');
 });
-// Confess: buket ini dibawa ke halaman "Where my heart blooms" (confess/bunga/).
+// Hadiah (halaman confess): buket ini dibawa ke halaman "Where my heart blooms" (confess/bunga/).
 $('confess').addEventListener('click', () => {
   if (!Object.values(state.counts).some((n) => n > 0)) {
     $('empty').animate([{ transform: 'translateX(-50%) scale(1)' }, { transform: 'translateX(-50%) scale(1.08)' }, { transform: 'translateX(-50%) scale(1)' }], { duration: 500 });
     return;
   }
   const url = new URL('confess/bunga/?b=' + shareCode(), location.href).href;
-  openShare(url, 'Link confess-mu siap 💌', 'Kirim link ini ke dia. Dia akan mengisi namanya, lalu buket rakitanmu mekar sebelum kata-kata confess muncul.');
+  openShare(url, 'Hadiahmu siap 🎁', 'Kirim link ini ke orang spesialmu. Buket rakitanmu akan menunggunya di sana.');
 });
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('share-url').value); $('copy').textContent = 'Tersalin!'; }
