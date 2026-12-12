@@ -106,3 +106,9 @@ dialog::backdrop{background:rgba(20,10,20,.55)}
 .qr{width:220px!important;align-self:center;background:#fff;padding:10px;border-radius:12px}
 #share-url{width:100%;font-size:14px}
 .empty{position:absolute;left:50%;top:15%;transform:translateX(-50%);margin:0;width:min(86%,360px);text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-size:20px;line-height:1.4;color:var(--soft);pointer-events:none}
+
+/* Mode tampilan saja (?lihat), dipakai halaman confess untuk menampilkan buket */
+.lihat body{background:transparent;min-height:0}
+.lihat .top,.lihat .panel,.lihat .hint,.lihat .count,.lihat .empty,.lihat .card-tag,.lihat .loading{display:none!important}
+.lihat .layout{display:block;padding:0}
+.lihat .stage{height:100vh;min-height:0;border-radius:0}
