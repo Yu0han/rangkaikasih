@@ -88,6 +88,8 @@ for (const k of Object.keys(TYPES)) {
   if (!/^#[0-9a-f]{6}$/i.test(state.colors[k] || '')) state.colors[k] = TYPES[k].colors[0];
 }
 if (OLD_WRAP[state.wrap]) state.wrap = OLD_WRAP[state.wrap];
+// Mode tampilan (?lihat) selalu terang supaya menyatu dengan halaman confess yang berlatar pink.
+if (new URLSearchParams(location.search).has('lihat')) state.mode = 'day';
 if (location.hash === '#malam') state.mode = 'night';
 if (location.hash === '#senja') state.mode = 'day';
 const persist = () => { try { localStorage.setItem('rangkaikasih', JSON.stringify(state)); } catch (e) { /* ignore */ } };
