@@ -900,6 +900,14 @@ $('copy').addEventListener('click', async () => {
 });
 $('share-close').addEventListener('click', () => $('share-dlg').close());
 
+/* ---------- Kuncup lalu mekar (?tutup=1), dipakai halaman confess/bunga ---------- */
+// Bunga mulai kuncup dan baru mekar setelah halaman induk mengirim pesan 'rk-mekar'.
+const HOLD = new URLSearchParams(location.search).has('tutup');
+let bloomAt = Infinity;
+addEventListener('message', (e) => {
+  if (e.origin === location.origin && e.data === 'rk-mekar' && bloomAt === Infinity) bloomAt = clock.getElapsedTime();
+});
+
 /* ---------- Loop ---------- */
 let lastT = 0;
 function tick() {
@@ -919,8 +927,10 @@ function tick() {
     const grow = Math.max(0.001, easeOut(clamp(age / 0.7)));
     it.stem.scale.set(1, it.L * grow, 1);
     it.head.position.y = it.L * grow;
-    it.head.scale.setScalar(TYPES[it.type].scale * Math.max(0.001, s));
-    const open = (0.3 + 0.7 * easeOut(clamp((age - 0.25) / 1.3))) * (1 + 0.03 * Math.sin(t * 1.4 + it.phase));
+    const oa = HOLD ? t - bloomAt - (it.phase % 1) * 0.8 : age - 0.25;
+    const bud = HOLD ? 0.7 + 0.3 * easeOut(clamp(oa / 1.6)) : 1;
+    it.head.scale.setScalar(TYPES[it.type].scale * Math.max(0.001, s) * bud);
+    const open = ((HOLD ? 0.04 : 0.3) + (HOLD ? 0.96 : 0.7) * easeOut(clamp(oa / (HOLD ? 1.6 : 1.3)))) * (1 + 0.03 * Math.sin(t * 1.4 + it.phase));
     for (const p of it.petals) p.m.rotation.x = p.tilt * open;
   }
   sizeK += (sizeTarget - sizeK) * 0.06;

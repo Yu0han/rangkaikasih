@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Where my heart blooms</title>
-<meta name="claude:search" content="A floral romantic confession web page where sakura petals drift across a blush pink sky. The visitor taps a closed bud, it blooms into a flower, and poetic lines appear before a Yes or No question whose No button runs away. Soft music and a storm of petals celebrate a Yes.">
+<meta name="claude:search" content="A floral romantic confession web page where sakura petals drift across a blush pink sky. The visitor taps a closed bouquet or bud, it blooms, and poetic lines appear before a Yes or No question whose No button runs away. Soft music and a storm of petals celebrate a Yes.">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -42,7 +42,7 @@ body{background:linear-gradient(180deg,#ffc2d1 0%,#ffe5ec 55%,#fff0f3 100%);colo
 @keyframes pulse{50%{transform:scale(1.08)}}
 .flower .sway{transform-origin:100px 260px;animation:sway 4s ease-in-out infinite}
 @keyframes sway{50%{transform:rotate(4deg)}}
-.small .flower{width:min(30vw,120px)}
+
 h1{font:400 clamp(44px,10vw,72px)/1 "Great Vibes",cursive;margin:10px 0 4px;color:#a4133c}
 .tap{font-style:italic;opacity:.75;animation:fadeP 2s infinite}
 @keyframes fadeP{50%{opacity:.35}}
@@ -53,8 +53,13 @@ h2{font:400 clamp(38px,8vw,58px)/1.05 "Great Vibes",cursive;margin:14px 0 0;colo
 .no{background:#fff;color:#5a0f2e;padding:12px 30px;border-radius:99px;font:600 17px Lora,serif;box-shadow:0 4px 12px #a4133c22}
 #snd{background:#ffffffb0;color:#a4133c}
 #petals{position:fixed;inset:0;pointer-events:none;z-index:5}
-.bq{width:100%;height:clamp(220px,36vh,440px);margin:0 auto 6px;animation:rise 1.4s cubic-bezier(.2,.8,.2,1)}
-.bq iframe{width:100%;height:100%;border:0;display:block;background:transparent}
+.hero{position:relative;height:clamp(260px,56vh,600px);transition:height 1.2s cubic-bezier(.3,.8,.3,1)}
+.hero.small{height:clamp(200px,34vh,420px)}
+.hero iframe{width:100%;height:100%;border:0;display:block;background:transparent}
+.hero .flower{height:100%;width:auto;max-width:100%}
+.tapper{position:absolute;inset:0;background:transparent;border:0;cursor:pointer;border-radius:24px}
+#intro{transition:opacity .7s,transform .7s}
+#intro.gone{opacity:0;transform:translateY(10px)}
 @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.92)}}
 .endin{animation:rise 1s}
 .endin h1{margin-top:0}
@@ -69,8 +74,7 @@ h2{font:400 clamp(38px,8vw,58px)/1.05 "Great Vibes",cursive;margin:14px 0 0;colo
 <circle class="core" cx="100" cy="100" r="18" fill="#ffd166" stroke="#e09f3e" stroke-width="3"/>
 </g></g></defs></svg>
 <section class="scene on" id="s0"><form class="wrap gate" id="gate"><p>Someone left a flower here for you.</p><h1>What's your name?</h1><input id="nm" maxlength="30" autocomplete="off" placeholder="Type your name" aria-label="Your name"><button class="yes" type="submit">Enter ❀</button></form></section>
-<section class="scene" id="s1"><div class="wrap"><svg class="flower" id="f1" viewBox="0 0 200 260" role="button" tabindex="0" aria-label="Tap the flower"><use href="#fl"/></svg><h1>For you, Aira</h1><p class="tap">tap the flower and let it bloom</p></div></section>
-<section class="scene" id="s2"><div class="wrap small"><svg class="flower bloom" id="f2" viewBox="0 0 200 260"><use href="#fl"/></svg><div class="bq" id="bq" hidden></div><div id="lines"></div><div class="endin" id="endin" hidden><h1>Then let us grow</h1><p>something beautiful together, one season at a time.</p></div><div class="ask" id="ask"><h2>Will you be mine, Aira?</h2><div class="btns"><button class="yes" id="yes">Yes</button><button class="no" id="no">No</button></div><div class="hint" id="hint">&nbsp;</div></div></div></section>
+<section class="scene" id="s1"><div class="wrap"><div class="hero" id="hero"><svg class="flower" id="f1" viewBox="0 0 200 260"><use href="#fl"/></svg><button class="tapper" id="tapper" aria-label="Tap the flowers to let them bloom"></button></div><div id="intro"><h1>For you, Aira</h1><p class="tap" id="tapmsg">tap the flower and let it bloom</p></div><div id="lines"></div><div class="endin" id="endin" hidden><h1>Then let us grow</h1><p>something beautiful together, one season at a time.</p></div><div class="ask" id="ask"><h2>Will you be mine, Aira?</h2><div class="btns"><button class="yes" id="yes">Yes</button><button class="no" id="no">No</button></div><div class="hint" id="hint">&nbsp;</div></div></div></section>
 <script>
 const Music=(()=>{let ctx,master,delay,timer,on=false,step=0,cfg;
 const mtof=m=>440*2**((m-69)/12);
@@ -93,11 +97,14 @@ document.getElementById('ps').innerHTML=Array.from({length:10},(_,i)=>`<g transf
 inlineUses();nameGate('Aira',()=>show('s1'));
 sprinkle(document.getElementById('petals'),28,(i,r)=>`<span style="left:${r()*100}vw;animation-duration:${7+r()*8}s;animation-delay:-${r()*15}s;--x:${r()*200-60}px;--r:${r()*720}deg;transform:scale(${.6+r()*.8})"></span>`);
 const lines=["If love were a garden, you would be its first bloom of spring,","the reason every morning feels a little gentler,","the colour I never knew my life was missing.","I do not ask for the whole world, only this:","a chance to love you, slowly and truly."];
-const f1=document.getElementById('f1'),refresh=soundBtn();
+const f1=document.getElementById('f1'),hero=document.getElementById('hero'),tapper=document.getElementById('tapper'),refresh=soundBtn();
 const code=(new URLSearchParams(location.search).get('b')||'').replace(/[^\w-]/g,'');
-const showBouquet=()=>{if(!code)return;const fr=document.createElement('iframe');fr.title='Your bouquet';fr.setAttribute('allowtransparency','true');fr.src='../../?lihat=1&b='+code;const bq=document.getElementById('bq');bq.appendChild(fr);bq.hidden=false;document.getElementById('f2').remove()};
-const go=()=>{if(f1.classList.contains('bloom'))return;f1.classList.add('bloom');Music.start({tempo:0.3,wave:'triangle',chords:[[62,65,69,72],[58,62,65,69],[60,64,67,70],[57,61,64,67]]});refresh();burst(['❀','✿'],['#ff4d6d','#ff8fab'],24);setTimeout(()=>{show('s2');showBouquet();revealLines(document.getElementById('lines'),lines,1500,()=>document.getElementById('ask').classList.add('on'))},1800)};
-f1.onclick=go;f1.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')go()};
+let fr=null,ready=false,want=false;
+const send=()=>{try{fr.contentWindow.postMessage('rk-mekar',location.origin)}catch(e){}};
+if(code){fr=document.createElement('iframe');fr.title='Your bouquet';fr.setAttribute('allowtransparency','true');fr.onload=()=>{ready=true;if(want)send()};fr.src='../../?lihat=1&tutup=1&b='+code;f1.replaceWith(fr);document.getElementById('tapmsg').textContent='tap the flowers and let them bloom'}
+let done=false;
+const go=()=>{if(done)return;done=true;tapper.remove();if(fr){want=true;if(ready)send()}else f1.classList.add('bloom');Music.start({tempo:0.3,wave:'triangle',chords:[[62,65,69,72],[58,62,65,69],[60,64,67,70],[57,61,64,67]]});refresh();burst(['❀','✿'],['#ff4d6d','#ff8fab'],30);setTimeout(()=>{document.getElementById('intro').classList.add('gone');setTimeout(()=>{document.getElementById('intro').hidden=true;hero.classList.add('small');revealLines(document.getElementById('lines'),lines,1500,()=>document.getElementById('ask').classList.add('on'))},700)},fr?3200:1800)};
+tapper.onclick=go;
 const yes=document.getElementById('yes'),no=document.getElementById('no');
 runaway(no,yes,document.getElementById('hint'),["A flower never says no.","The petals are whispering yes.","That button wilted away.","Try the other one, darling.","Yes is the only bloom here."]);
 yes.onclick=()=>{no.remove();document.getElementById('lines').hidden=true;document.getElementById('ask').hidden=true;document.getElementById('endin').hidden=false;Music.faster();burst(['❀','✿','♥','❁'],['#ff4d6d','#ff8fab','#c9184a','#ffd166'],90);setInterval(()=>burst(['❀','♥'],['#ff4d6d','#ff8fab'],22),2400)};
